@@ -32,7 +32,6 @@ describe("paletteGrade", () => {
   });
 
   it("drops to the worst pair's level", () => {
-    // 白字疊在中灰主色上 → 該組合不足,整體被拉到 Fail
     expect(paletteGrade(mk({ primary: "#999999", primaryFg: "#ffffff" }))).toBe(
       "Fail",
     );
@@ -55,7 +54,6 @@ describe("meetsGrade", () => {
 
 describe("curated library grades", () => {
   it("every curated palette grades at least Fail-or-better consistently", () => {
-    // 確保 paletteGrade 對所有策展配色都跑得出有效等級
     for (const p of PALETTES) {
       expect(["AAA", "AA", "Fail"]).toContain(paletteGrade(p));
     }

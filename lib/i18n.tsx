@@ -1,7 +1,6 @@
 "use client";
 
-// 語系 context。預設中文,localStorage 記住選擇。
-// 元件用 useT() 拿當前文案;沒包 Provider 時(例如單元測試)回退中文 → 既有測試不受影響。
+// 沒包 Provider 時(例如單元測試)回退中文
 import {
   createContext,
   useContext,
@@ -51,12 +50,10 @@ export function LangProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** 當前語系的文案 */
 export function useT(): Strings {
   return useContext(Ctx).t;
 }
 
-/** [lang, setLang] —— 給語言切換鈕用 */
 export function useLang(): [Lang, (l: Lang) => void] {
   const { lang, setLang } = useContext(Ctx);
   return [lang, setLang];

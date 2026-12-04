@@ -2,11 +2,10 @@ import { Zap, CalendarClock, BarChart3 } from "lucide-react";
 
 const FEATURE_ICONS = [Zap, CalendarClock, BarChart3];
 
-// 示範版型:Landing 頁。只用 palette 角色 utility,換配色即時反映。
+// 只用 palette 角色 utility,換配色即時反映。
 export default function LandingTemplate() {
   return (
     <div className="min-h-full bg-background text-text">
-      {/* nav */}
       <header className="flex items-center justify-between border-b border-border px-8 py-4">
         <div className="flex items-center gap-2">
           <div className="h-6 w-6 rounded-md bg-primary" />
@@ -23,7 +22,6 @@ export default function LandingTemplate() {
         </button>
       </header>
 
-      {/* hero */}
       <section className="px-8 py-16 text-center">
         <span className="inline-block rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-fg">
           全新改版
@@ -44,7 +42,6 @@ export default function LandingTemplate() {
         </div>
       </section>
 
-      {/* features */}
       <section className="grid gap-4 px-8 pb-16 sm:grid-cols-3">
         {[
           { t: "即時協作", d: "團隊改動同步更新,不怕版本打架。" },

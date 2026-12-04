@@ -81,7 +81,6 @@ export default function InfoPanel({
   const [lAdj, setLAdj] = useState(0);
   const [sAdj, setSAdj] = useState(1);
 
-  // 換配色(select / 產生 / 取色 / 一鍵修)時把滑桿歸零。
   // React 官方「prop 變了就在 render 期重置 state」模式,免 effect。
   const [prevKey, setPrevKey] = useState(tweakKey);
   if (prevKey !== tweakKey) {

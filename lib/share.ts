@@ -1,4 +1,3 @@
-// URL 分享狀態的編 / 解碼。可測,跟 React 無關。
 import { getPalette } from "./palettes";
 import {
   ROLES,
@@ -13,7 +12,7 @@ export interface ShareState {
   template: TemplateKey;
 }
 
-/** 9 個角色色值串成 54 字 hex(無 #),固定 ROLES 順序 */
+/** 固定 ROLES 順序 */
 function packRoles(p: Palette): string {
   return ROLES.map((r) => p.roles[r].replace("#", "")).join("");
 }
@@ -27,7 +26,6 @@ function unpackRoles(packed: string): Record<Role, string> | null {
   return roles;
 }
 
-/** 從 hex 重建一組 custom 配色(分享連結還原用,文案用通用版) */
 export function customPalette(
   roles: Record<Role, string>,
   name = "分享的配色",
@@ -44,7 +42,6 @@ export function customPalette(
   };
 }
 
-/** 狀態 → query string(不含 ?)。策展配色用 id,其餘存完整色值 */
 export function encodeState(palette: Palette, template: TemplateKey): string {
   const params = new URLSearchParams();
   params.set("t", template);
@@ -57,7 +54,6 @@ export function encodeState(palette: Palette, template: TemplateKey): string {
   return params.toString();
 }
 
-/** query string → 狀態(解不出來的部分回 null) */
 export function decodeState(search: string): {
   palette: Palette | null;
   template: TemplateKey | null;

@@ -1,4 +1,3 @@
-// HSL ↔ hex 轉換,給動態配色產生器用。純函式好測試。
 import { parseHex } from "./contrast";
 
 export interface Hsl {

@@ -80,8 +80,8 @@ describe("InfoPanel", () => {
 
   it("relaxes the WCAG verdict when switching to large text", () => {
     renderPanel(primaryBorderline());
-    expect(screen.getAllByText("不足").length).toBe(1); // 主色那列
+    expect(screen.getAllByText("不足").length).toBe(1);
     fireEvent.click(screen.getByRole("button", { name: "大字" }));
-    expect(screen.queryByText("不足")).toBeNull(); // 大字門檻下過關
+    expect(screen.queryByText("不足")).toBeNull();
   });
 });

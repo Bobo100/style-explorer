@@ -24,7 +24,7 @@ describe("toggleFavorite / isFavorite", () => {
     const renamed = { ...a, name: "改個名", custom: true };
     const favs = toggleFavorite([], a);
     expect(isFavorite(favs, renamed)).toBe(true);
-    expect(toggleFavorite(favs, renamed)).toHaveLength(0); // 移除掉
+    expect(toggleFavorite(favs, renamed)).toHaveLength(0);
   });
 
   it("does not mutate the input array", () => {

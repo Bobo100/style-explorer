@@ -1,4 +1,3 @@
-// 配色語意角色 —— 不是「6 個 hex 自己猜」,而是每個顏色都標好用途
 export type Role =
   | "background" // 頁面底色
   | "surface" // 卡片 / 區塊底色
@@ -49,12 +48,12 @@ export type MoodTag =
 
 export interface Palette {
   id: string; // kebab-case 英文,當 stable id
-  name: string; // 中文顯示名
+  name: string;
   moods: MoodTag[];
   roles: Record<Role, string>; // #rrggbb
   blurb: string; // 情境:適合什麼網站 / 品牌
   why: string; // 為何好看(白話,不用術語)
   roleUsage: Partial<Record<Role, string>>; // 各角色用在哪的白話說明
   generated?: boolean; // true = 動態產生(非策展)
-  custom?: boolean; // true = 使用者自訂微調過
+  custom?: boolean;
 }

@@ -2,7 +2,7 @@
 
 import { useT } from "@/lib/i18n";
 
-// 輕量、example-driven 的色彩學教學。文案走 i18n,色塊(非語言相關)依索引對齊。
+// 文案走 i18n,色塊(非語言相關)依索引對齊。
 const CARD_COLORS: string[][] = [
   ["#0a0a0a", "#ffffff"],
   ["#2563eb", "#ea580c"],

@@ -1,6 +1,5 @@
 import { Check } from "lucide-react";
 
-// 示範版型:表單頁(註冊 / 設定)。
 export default function FormTemplate() {
   return (
     <div className="flex min-h-full items-center justify-center bg-background p-8 text-text">
