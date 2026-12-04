@@ -1,5 +1,3 @@
-// 從圖片 / Logo 取色 → 配出一組語意配色。
-// 取色(quantize)與「色 → 角色」都是純函式,canvas 取像素的部分留在元件。
 import { hexToHsl, hslToHex } from "./color";
 import { bestTextOn, parseHex, relativeLuminance } from "./contrast";
 import type { Palette, Role } from "./types";
@@ -24,10 +22,6 @@ function hueDist(a: number, b: number): number {
   return d > 180 ? 360 - d : d;
 }
 
-/**
- * 把圖片像素量化成前 N 個主色(依出現比重排序)。
- * 用 4-bit/通道(16 階)的粗桶分群,桶內取平均色,跳過幾乎透明的像素。
- */
 export function extractColors(src: PixelSource, count = 6): string[] {
   const buckets = new Map<
     number,
@@ -36,7 +30,7 @@ export function extractColors(src: PixelSource, count = 6): string[] {
   const d = src.data;
   for (let i = 0; i < d.length; i += 4) {
     const a = d[i + 3];
-    if (a < 128) continue; // 透明像素不算
+    if (a < 128) continue;
     const r = d[i];
     const g = d[i + 1];
     const b = d[i + 2];
@@ -57,10 +51,7 @@ export function extractColors(src: PixelSource, count = 6): string[] {
     .map((c) => toHex(c.r / c.n, c.g / c.n, c.b / c.n));
 }
 
-/**
- * 從一組主色挑出 primary / accent(取圖片裡實際的彩色),
- * 中性骨架(背景/文字/邊框)則用主色相調出 → 保證底色可讀,配色又像那張圖。
- */
+/** 從一組主色挑出 primary / accent(取圖片裡實際的彩色),中性骨架則用主色相調出 → 配色又像那張圖。 */
 export function rolesFromColors(colors: string[]): Record<Role, string> {
   const chromatic = colors
     .map((hex) => ({ hex, hsl: hexToHsl(hex) }))
@@ -73,7 +64,6 @@ export function rolesFromColors(colors: string[]): Record<Role, string> {
   const accentCand = chromatic.find((x) => hueDist(x.hsl.h, ph) > 35);
   const accent = accentCand?.hex ?? hslToHex(ph + 180, 0.55, 0.45);
 
-  // 中性骨架沿用主色相一點點,跟生成器一致 → 背景/文字必然遠超 AAA
   const roles: Record<Role, string> = {
     background: hslToHex(ph, 0.28, 0.975),
     surface: "#ffffff",
@@ -88,7 +78,6 @@ export function rolesFromColors(colors: string[]): Record<Role, string> {
   return roles;
 }
 
-/** 主色相 → 一個既有 mood,讓取色配色也能被風格篩選 */
 function moodFromHue(h: number): Palette["moods"] {
   if (h < 20 || h >= 330) return ["活力新創"];
   if (h < 50) return ["溫暖親切"];
@@ -98,16 +87,14 @@ function moodFromHue(h: number): Palette["moods"] {
   return ["優雅奢華"];
 }
 
-/** 從主色清單組一組可微調 / 匯出的配色(標 custom) */
 export function paletteFromImage(colors: string[], name = "從圖片取色"): Palette {
   const roles = rolesFromColors(colors);
-  // 用亮度排序的主色當「靈感色帶」放進說明,讓使用者知道取自哪幾色
   const swatch = [...colors]
     .sort((a, b) => relativeLuminance(b) - relativeLuminance(a))
     .slice(0, 4)
     .join("、");
   const ph = hexToHsl(roles.primary).h;
-  parseHex(roles.primary); // 驗證合法,色錯就早炸
+  parseHex(roles.primary);
 
   return {
     id: "from-image",

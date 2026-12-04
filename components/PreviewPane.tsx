@@ -53,7 +53,6 @@ export default function PreviewPane({
 
   return (
     <div className="flex h-full flex-col">
-      {/* 工具列:版型切換 + 亮暗 + 色覺模擬 */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-stone-200 bg-white px-3 py-2">
         <div className="flex items-center gap-1">
           <span className="mr-1 text-xs font-medium text-stone-400">
@@ -127,7 +126,6 @@ export default function PreviewPane({
         </div>
       </div>
 
-      {/* preview scope */}
       <div className="min-h-0 flex-1 overflow-auto bg-stone-100 p-4">
         <div
           style={vars}

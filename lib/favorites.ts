@@ -1,4 +1,4 @@
-// 收藏 / 最愛 —— 存進 localStorage。以「9 色簽章」當身分,所以策展、動態、自訂的同色配色視為同一個。
+// 以「9 色簽章」當身分,所以策展、動態、自訂的同色配色視為同一個。
 import { ROLES, type Palette } from "./types";
 
 const KEY = "style-explorer:favorites";
@@ -12,7 +12,6 @@ export function isFavorite(favs: Palette[], p: Palette): boolean {
   return favs.some((f) => paletteSig(f) === sig);
 }
 
-/** 切換收藏狀態,回新陣列(immutable)。新收藏的放最前面 */
 export function toggleFavorite(favs: Palette[], p: Palette): Palette[] {
   const sig = paletteSig(p);
   return isFavorite(favs, p)

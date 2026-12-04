@@ -1,4 +1,3 @@
-// 匯出 shadcn/ui theme(:root + .dark)。shadcn 的 CSS 變數值是「H S% L%」空白分隔。
 import { hexToHsl } from "./color";
 import { toDark } from "./dark";
 import type { Palette, Role } from "./types";
@@ -9,7 +8,6 @@ function triplet(hex: string): string {
   return `${Math.round(h)} ${Math.round(s * 100)}% ${Math.round(l * 100)}%`;
 }
 
-/** 角色 → shadcn token 對映(同一份邏輯給亮/暗兩個 block 用) */
 function shadcnLines(roles: Record<Role, string>): string {
   const v = (hex: string) => triplet(hex);
   const map: [string, string][] = [
@@ -35,7 +33,6 @@ function shadcnLines(roles: Record<Role, string>): string {
   return map.map(([k, val]) => `  ${k}: ${val};`).join("\n");
 }
 
-/** Palette → shadcn/ui globals.css(含自動推出的 .dark) */
 export function exportShadcn(palette: Palette): string {
   const light = shadcnLines(palette.roles);
   const dark = shadcnLines(toDark(palette).roles);

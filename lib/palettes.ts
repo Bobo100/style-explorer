@@ -1,7 +1,5 @@
 import type { Palette } from "./types";
 
-// 策展配色庫 —— 每組都預先指定好 9 個語意角色,並用白話說明用途。
-// 不懂色彩學的人也能直接挑、直接帶走 code。深色主題的配色 background 為深色。
 export const PALETTES: Palette[] = [
   {
     id: "midnight-navy",

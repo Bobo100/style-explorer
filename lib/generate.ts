@@ -17,7 +17,7 @@ const HARMONY_LABEL: Record<Harmony, string> = {
   triadic: "三等分",
 };
 
-// 依色相給一個中文色名 + 對應一個既有 mood,讓動態配色也能被風格篩選。
+// 對應一個既有 mood,讓動態配色也能被風格篩選。
 const HUE_NAMES: { max: number; name: string; mood: MoodTag }[] = [
   { max: 15, name: "緋紅", mood: "活力新創" },
   { max: 45, name: "暖橙", mood: "溫暖親切" },
@@ -35,10 +35,6 @@ function hueName(h: number): { name: string; mood: MoodTag } {
   return HUE_NAMES.find((x) => h < x.max) ?? HUE_NAMES[HUE_NAMES.length - 1];
 }
 
-/**
- * 在某色相/彩度上找一個明度,使得「最佳文字色」對比達到 target。
- * 由淺到深掃,回傳第一個達標的(顏色 + 該配的文字色)。
- */
 function fitFill(
   hue: number,
   sat: number,
@@ -59,7 +55,6 @@ export interface GenerateOptions {
   level: TargetLevel;
 }
 
-/** 從色相 + 和諧規則 + 目標等級,合成一組保證達標的配色 */
 export function generatePalette({
   hue,
   harmony,
@@ -105,10 +100,7 @@ export function generatePalette({
 
 const HARMONIES: Harmony[] = ["complementary", "analogous", "triadic"];
 
-/**
- * 產生一批不重複色相的配色。用 index 決定色相(黃金角度散開,避免相鄰太像),
- * 不依賴亂數 → 同一批可重現。seed 讓「再產生一批」拿到不同色相。
- */
+/** 用 index 決定色相(黃金角度散開,避免相鄰太像),不依賴亂數 → 同一批可重現。 */
 export function generateBatch(
   count: number,
   level: TargetLevel,
@@ -117,7 +109,7 @@ export function generateBatch(
   const out: Palette[] = [];
   for (let i = 0; i < count; i++) {
     const n = seed + i;
-    const hue = (n * 137.508) % 360; // 黃金角度
+    const hue = (n * 137.508) % 360;
     const harmony = HARMONIES[n % HARMONIES.length];
     out.push(generatePalette({ hue, harmony, level }));
   }

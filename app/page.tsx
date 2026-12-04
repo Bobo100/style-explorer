@@ -39,15 +39,13 @@ function App() {
   const [favorites, setFavorites] = useState<Palette[]>([]);
   const ready = useRef(false);
 
-  // 換到一組全新的基準配色(select / 取色 / 產生),並重置微調滑桿
   const rebase = (p: Palette) => {
     setPalette(p);
     setBase(p);
     setBaseVer((v) => v + 1);
   };
 
-  // 掛載時:還原分享連結 + 載入收藏(只跑一次)。讀 URL / localStorage 等外部來源,
-  // 必須掛載後才跑(SSR 安全、避免 hydration mismatch),非衍生 state。
+  // 讀 URL / localStorage 等外部來源,必須掛載後才跑(SSR 安全、避免 hydration mismatch),非衍生 state。
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const { palette: p, template: tk } = decodeState(window.location.search);
@@ -67,13 +65,11 @@ function App() {
     window.history.replaceState(null, "", "?" + encodeState(palette, template));
   }, [palette, template]);
 
-  // 收藏變動時存回 localStorage
   useEffect(() => {
     if (!ready.current) return;
     saveFavorites(favorites);
   }, [favorites]);
 
-  // 動態產生的放最上面,新的一眼看得到
   const all = useMemo(() => [...generated, ...PALETTES], [generated]);
 
   const handleGenerate = (level: TargetLevel) => {

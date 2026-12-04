@@ -7,7 +7,6 @@ import type { Palette } from "./types";
 const base = PALETTES[0];
 
 function broken(): Palette {
-  // 故意做爛:中灰主色配白字、淺強調配白字、灰文字 —— 多處不足
   return {
     ...base,
     roles: {

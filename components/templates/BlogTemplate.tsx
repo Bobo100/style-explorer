@@ -1,4 +1,3 @@
-// 示範版型:部落格文章頁。
 export default function BlogTemplate() {
   return (
     <div className="min-h-full bg-background text-text">

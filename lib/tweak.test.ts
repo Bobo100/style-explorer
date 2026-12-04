@@ -30,6 +30,6 @@ describe("tweakPalette", () => {
     const before = { ...p.roles };
     const out = tweakPalette(p, { lightness: 0.05, saturation: 1.2 });
     expect(out.custom).toBe(true);
-    expect(p.roles).toEqual(before); // 原物件不被改
+    expect(p.roles).toEqual(before);
   });
 });

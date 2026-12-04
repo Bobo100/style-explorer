@@ -1,4 +1,3 @@
-// 色盲模擬 —— 用常見的 LMS 近似矩陣,把顏色轉成色覺缺陷者看到的樣子。
 import { parseHex } from "./contrast";
 
 export type CbType = "protanopia" | "deuteranopia" | "tritanopia";
@@ -9,7 +8,7 @@ export const CB_LABELS: Record<CbType, string> = {
   tritanopia: "藍色盲",
 };
 
-// 廣泛使用的 sRGB 近似矩陣(row-major)
+// sRGB 近似矩陣(row-major)
 const MATRIX: Record<CbType, number[][]> = {
   protanopia: [
     [0.567, 0.433, 0.0],
@@ -32,7 +31,6 @@ function clamp(v: number): number {
   return Math.max(0, Math.min(255, Math.round(v)));
 }
 
-/** 把一個 hex 轉成指定色盲類型看到的 hex */
 export function simulate(hex: string, type: CbType): string {
   const [r, g, b] = parseHex(hex);
   const m = MATRIX[type];

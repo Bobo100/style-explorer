@@ -1,6 +1,5 @@
 import { ShoppingCart, Star } from "lucide-react";
 
-// 示範版型:電商商品列表頁。
 const PRODUCTS = [
   { name: "羊毛針織衫", price: "$1,280", sale: "-20%" },
   { name: "帆布托特包", price: "$890", sale: null },

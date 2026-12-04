@@ -103,7 +103,6 @@ export default function PaletteGallery({
 
   return (
     <div className="flex h-full flex-col bg-white">
-      {/* 篩選 + 產生(固定不滾) */}
       <div className="shrink-0 space-y-3 border-b border-stone-200 p-3">
         <div className="flex gap-2">
           <button
@@ -173,7 +172,6 @@ export default function PaletteGallery({
         </Filter>
       </div>
 
-      {/* 配色清單(唯一的滾動區) */}
       <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3">
         {list.length === 0 && (
           <p className="px-1 py-8 text-center text-sm text-stone-400">

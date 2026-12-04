@@ -39,7 +39,6 @@ describe("exportCss", () => {
     expect(css).toContain("--color-background: #ffffff;");
     expect(css).toContain("--color-primary: #2563eb;");
     expect(css).toContain("--color-accent-fg: #171717;");
-    // 9 個角色 = 9 行 var
     expect(css.match(/--color-/g)?.length).toBe(9);
   });
 

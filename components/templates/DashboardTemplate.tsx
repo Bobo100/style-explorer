@@ -1,4 +1,3 @@
-// 示範版型:後台儀表板。
 export default function DashboardTemplate() {
   const stats = [
     { label: "本月營收", value: "$48,250", delta: "+12%" },
@@ -12,7 +11,6 @@ export default function DashboardTemplate() {
   ];
   return (
     <div className="flex min-h-full bg-background text-text">
-      {/* sidebar */}
       <aside className="hidden w-48 shrink-0 border-r border-border bg-surface p-4 sm:block">
         <div className="mb-6 flex items-center gap-2">
           <div className="h-6 w-6 rounded-md bg-primary" />
@@ -30,7 +28,6 @@ export default function DashboardTemplate() {
         </nav>
       </aside>
 
-      {/* main */}
       <div className="flex-1 p-6">
         <div className="mb-6 flex items-center justify-between">
           <h1 className="text-xl font-bold">總覽</h1>

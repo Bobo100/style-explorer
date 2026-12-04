@@ -1,5 +1,3 @@
-// UI 文案集中一處,支援中 / 英雙語。
-// `t` 預設指向中文(給測試與非 React 環境用);元件透過 useT() 拿當前語系。
 import type { MoodTag } from "./types";
 
 const zh = {
@@ -283,5 +281,4 @@ export type Lang = "zh" | "en";
 export type Strings = typeof zh;
 export const dict: Record<Lang, Strings> = { zh, en };
 
-/** 預設中文文案(測試 / 非 React 用);元件請用 useT() */
 export const t = dict.zh;

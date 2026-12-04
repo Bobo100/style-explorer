@@ -45,12 +45,12 @@ describe("PaletteGallery", () => {
     setup();
     expect(screen.getByText("午夜藍")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "科技未來" }));
-    expect(screen.queryByText("午夜藍")).toBeNull(); // 沉穩專業,被濾掉
-    expect(screen.getByText("賽博藍")).toBeInTheDocument(); // 科技未來,留著
+    expect(screen.queryByText("午夜藍")).toBeNull(); // 沉穩專業
+    expect(screen.getByText("賽博藍")).toBeInTheDocument(); // 科技未來
   });
 
   it("shows an empty message when AAA filter matches nothing relevant", () => {
-    // 先用只含一個 AA 級配色的清單,選 AAA 後應顯示空狀態
+    // 只含一個 AA 級配色的清單
     const onSelect = vi.fn();
     render(
       <PaletteGallery
@@ -69,7 +69,7 @@ describe("PaletteGallery", () => {
     setup({ favorites: [PALETTES.find((p) => p.id === "forest")!] });
     expect(screen.getByText("午夜藍")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /只看收藏/ }));
-    expect(screen.queryByText("午夜藍")).toBeNull(); // 沒收藏,被濾掉
-    expect(screen.getByText("森林")).toBeInTheDocument(); // 有收藏,留著
+    expect(screen.queryByText("午夜藍")).toBeNull();
+    expect(screen.getByText("森林")).toBeInTheDocument();
   });
 });

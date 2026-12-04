@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-/* 配色角色 → Tailwind utility。值指向 scope 元素上的 --app-*,
-   所以 preview 內 bg-primary / text-surface 會跟著選中的 palette 即時變。 */
 @theme inline {
   --color-background: var(--app-background);
   --color-surface: var(--app-surface);
@@ -18,7 +16,7 @@
 }
 
 :root {
-  /* fallback 預設(午夜藍)—— preview 外的地方有值可用 */
+  /* fallback 預設(午夜藍) */
   --app-background: #f8fafc;
   --app-surface: #ffffff;
   --app-text: #0f172a;
@@ -34,12 +32,10 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* 細捲軸,讓三欄不那麼笨重 */
 * {
   scrollbar-width: thin;
 }
 
-/* 尊重使用者的減少動態偏好 */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

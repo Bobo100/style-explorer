@@ -8,7 +8,6 @@ import {
 import { contrastRatio, relativeLuminance } from "./contrast";
 import { ROLES } from "./types";
 
-// 10 像素:7 藍 + 3 橘,藍應為主色
 function makeSource(): PixelSource {
   const blue = [37, 99, 235];
   const orange = [245, 158, 11];
@@ -26,7 +25,7 @@ describe("extractColors", () => {
   });
 
   it("ignores fully transparent pixels", () => {
-    const data = [37, 99, 235, 0, 245, 158, 11, 0]; // 全透明
+    const data = [37, 99, 235, 0, 245, 158, 11, 0];
     const colors = extractColors({ data, width: 2, height: 1 });
     expect(colors).toHaveLength(0);
   });
@@ -38,7 +37,6 @@ describe("rolesFromColors", () => {
     for (const r of ROLES) expect(roles[r]).toMatch(/^#[0-9a-f]{6}$/i);
     expect(relativeLuminance(roles.background)).toBeGreaterThan(0.8);
     expect(relativeLuminance(roles.text)).toBeLessThan(0.15);
-    // 中性骨架(內文/底色)保證 AAA
     expect(contrastRatio(roles.text, roles.background)).toBeGreaterThanOrEqual(7);
   });
 
